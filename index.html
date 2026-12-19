@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The privacy policy for Bloom, a menstrual and fertility tracking app. It explains that all cycle data stays on the user's device, what is stored locally, how notes are encrypted, how purchases work through the app stores, and how to export or erase everything. Written for Bloom's users and for app store reviewers assessing the app's data handling.">
+<meta name="robots" content="index, follow">
+<title>Bloom privacy policy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+  /* Layout: single reading column; a standing summary card up top, then plain prose sections. */
+  :root {
+    --bg: #FFF3F5;            /* rose50 */
+    --surface: #FFFFFF;
+    --fg: #24212A;            /* ink */
+    --muted: #77727D;
+    --accent: #E96F91;        /* rose500 */
+    --accent-deep: #B94C6C;   /* rose700 */
+    --outline: #F0E6E9;
+    --good: #538A53;          /* mint700 */
+    --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17151B;
+      --surface: #24212A;
+      --fg: #F8F4F6;
+      --muted: #B8B0BA;
+      --accent: #F5A9BC;
+      --accent-deep: #F9C8D6;
+      --outline: #332E3A;
+      --good: #9BCB9B;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #17151B;
+    --surface: #24212A;
+    --fg: #F8F4F6;
+    --muted: #B8B0BA;
+    --accent: #F5A9BC;
+    --accent-deep: #F9C8D6;
+    --outline: #332E3A;
+    --good: #9BCB9B;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 4rem;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; }
+
+  header { padding-block: 3.5rem 2rem; border-bottom: 1px solid var(--outline); }
+  .mark { display: flex; align-items: center; gap: .65rem; margin-bottom: 1.75rem; }
+  .mark svg { width: 34px; height: 34px; display: block; }
+  .mark span { font-weight: 700; letter-spacing: -.01em; font-size: 1.05rem; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    font-weight: 700;
+    margin: 0 0 .75rem;
+    text-wrap: balance;
+  }
+  .dates { color: var(--muted); font-size: .9rem; margin: 0; }
+
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 18px;
+    padding: 1.6rem 1.5rem;
+    margin-block: 2.5rem;
+  }
+  .summary h2 { margin: 0 0 .9rem; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep); font-weight: 600; }
+  .summary p { margin: 0 0 .9rem; font-size: 1.08rem; }
+  .summary p:last-child { margin-bottom: 0; }
+  .summary strong { font-weight: 600; }
+
+  section { padding-block: 1.9rem 0; }
+  h2 {
+    font-size: 1.3rem;
+    letter-spacing: -.015em;
+    font-weight: 600;
+    margin: 0 0 .7rem;
+    text-wrap: balance;
+  }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.15rem; }
+  li { margin-bottom: .55rem; }
+  li::marker { color: var(--accent); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: .88em;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 5px;
+    padding: .1em .36em;
+  }
+
+  .perm { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: .95rem; }
+  .perm th, .perm td { text-align: left; padding: .6rem .7rem; border-bottom: 1px solid var(--outline); vertical-align: top; }
+  .perm th { font-weight: 600; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .perm td:first-child { white-space: nowrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; }
+  .scroller { overflow-x: auto; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--outline);
+    color: var(--muted);
+    font-size: .88rem;
+  }
+  a { color: var(--accent-deep); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="lw" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FBC2D2"/><stop offset="1" stop-color="#F28CA9"/>
+          </linearGradient>
+          <linearGradient id="rw" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F17D9E"/><stop offset="1" stop-color="#E55D84"/>
+          </linearGradient>
+        </defs>
+        <path d="M48 82 C12 72 4 26 26 14 C44 5 56 36 50 78 Z" fill="url(#lw)"/>
+        <path d="M49 78 C50 36 65 10 82 18 C96 26 84 62 52 80 Z" fill="url(#rw)"/>
+        <path d="M46 82 C64 64 94 62 92 77 C90 91 62 92 46 82 Z" fill="#F6A3BA" opacity=".92"/>
+      </svg>
+      <span>Bloom</span>
+    </div>
+    <h1>Privacy policy</h1>
+    <p class="dates">Effective 17 December 2026 · Last updated 19 December 2026</p>
+  </header>
+
+  <div class="summary">
+    <h2>The short version</h2>
+    <p><strong>Bloom does not collect your data.</strong> Your cycle history, symptoms, notes and settings are created on your phone, stored on your phone, and stay there.</p>
+    <p>There is no Bloom account and no sync. We cannot see your cycle data, because it never reaches us. Nobody at Bloom can read your entries, and we have nothing to hand over if asked.</p>
+    <p>Bloom contacts a server of ours in exactly one situation: to confirm a subscription receipt with Google or Apple when you subscribe. That check carries no cycle data. It is described in full under <a href="#subscriptions">Subscriptions and payments</a>.</p>
+  </div>
+
+  <section>
+    <h2>Who this policy is from</h2>
+    <p>Bloom Tracker (&ldquo;Bloom&rdquo;, &ldquo;we&rdquo;) publishes the Bloom app. This policy covers the Bloom mobile app on Android and iOS, published as <code>bloomtracker.app</code>. Contact us at <a href="mailto:ebensakyi@gmail.com">ebensakyi@gmail.com</a>.</p>
+  </section>
+
+  <section>
+    <h2>What Bloom stores on your device</h2>
+    <p>Everything below is written to local storage on your phone. None of it is transmitted.</p>
+    <ul>
+      <li><strong>Cycle and period records</strong> — period start and end dates, flow, and cycle history.</li>
+      <li><strong>Daily logs</strong> — symptoms, mood, tags, and any free-text notes you write.</li>
+      <li><strong>Pregnancy records</strong>, if you use pregnancy mode.</li>
+      <li><strong>Your profile and settings</strong> — the display name you choose, reminder preferences, and app options.</li>
+      <li><strong>Your app lock PIN</strong>, if you set one, in your device's secure credential store.</li>
+      <li><strong>Encryption keys</strong> generated on your device, in your device's secure credential store.</li>
+      <li><strong>Subscription status</strong> — whether a Bloom subscription is active, derived from your app store receipt.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What Bloom never does</h2>
+    <ul>
+      <li>No account, no sign-up, no email address required.</li>
+      <li>No cloud sync and no backup to our servers. No server of ours ever receives your cycle data, notes, or symptoms.</li>
+      <li>No advertising, no ad networks, and no ad identifiers.</li>
+      <li>No analytics or crash-reporting SDKs, and no third-party tracking of any kind. Bloom keeps a short list of plain event names on your device, such as <code>period_log_saved</code>, to count feature use. The list holds names only &mdash; never dates, symptoms or note text &mdash; and is never transmitted.</li>
+      <li>No selling or sharing of personal information. There is nothing to sell.</li>
+      <li>No use of your health data for training anything.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How your entries are protected</h2>
+    <p>Free-text notes and sensitive health observations are encrypted on your device with AES-256-GCM before they are written to the local database. The encryption key is generated on your device and held in the platform secure store — the Android Keystore or the iOS Keychain — not in the app's own files. Keys can be rotated from within the app.</p>
+    <p>You can also lock Bloom behind a PIN or your device biometrics. Biometric matching is performed entirely by your operating system; Bloom receives only a yes or no, and never has access to your fingerprint or face data.</p>
+    <p>Device-level encryption protects data at rest, but no method of storage is perfectly secure. Keeping a screen lock on your phone is the single most effective thing you can do to protect your Bloom data.</p>
+  </section>
+
+  <section id="subscriptions">
+    <h2>Subscriptions and payments</h2>
+    <p>Bloom offers optional subscriptions. Payment is handled entirely by Google Play or the Apple App Store. Bloom never sees or stores your card details, billing address, or store account identity.</p>
+    <p>When you subscribe, the store gives the app a purchase receipt. A receipt cannot be trusted on the device alone, so the app sends it to a verification service we run, which asks Google or Apple whether the purchase is genuine and when it expires. This is the only time Bloom sends anything to a server of ours.</p>
+    <p>That request contains four things: the receipt from the store, which product was bought, which store it came from, and the store's purchase identifier. It contains no cycle data, no symptoms, no notes, and no name &mdash; Bloom has no account to attach them to.</p>
+    <p>We then keep a record of the subscription itself, so that renewals, cancellations and refunds can be honoured without asking your phone: which plan it is, whether it is active, cancelled or expired, when it started and when it next renews, whether it is a free trial, the country your store account bought it in, the reason if it was cancelled, the store's order and subscription identifiers, and the store's own reply to our check. We also keep a log of each check for accounting and abuse prevention: the time, the product, the verdict, and the last sixteen characters of the receipt as a fingerprint.</p>
+    <p>None of this identifies you. If a buyer uses Subscribe with Google, Google's reply can include that buyer's name and email address; Bloom deletes those fields before storing anything, so they are never written down. We keep subscription and billing records for up to 24 months.</p>
+    <p>Your purchase is also governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> or <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's privacy policy</a>, depending on where you bought it.</p>
+  </section>
+
+  <section>
+    <h2>Permissions, and why they exist</h2>
+    <div class="scroller">
+      <table class="perm">
+        <thead>
+          <tr><th>Permission</th><th>Why Bloom requests it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>POST_NOTIFICATIONS</td><td>To show the cycle and reminder notifications you turn on. Notifications are scheduled and delivered locally.</td></tr>
+          <tr><td>USE_BIOMETRIC</td><td>To unlock the app with your fingerprint or face, if you enable app lock.</td></tr>
+          <tr><td>VIBRATE</td><td>Haptic feedback for reminders.</td></tr>
+          <tr><td>INTERNET</td><td>Required by the app store billing library to process subscriptions. Bloom sends no health data over the network.</td></tr>
+          <tr><td>ACCESS_NETWORK_STATE</td><td>Used by the billing library to check connectivity before a purchase.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Exporting your data</h2>
+    <p>Bloom can export your records as a PDF summary, as a CSV spreadsheet, or as a full JSON backup you can restore later. Every export is created on your device and handed to your system share sheet, where you choose what happens to it. If you send that file somewhere — email, cloud storage, a messaging app — it leaves your device and is then covered by that service's privacy policy, not this one.</p>
+    <p>An export is readable on purpose: notes are encrypted inside Bloom, but a file you export is written in the clear so that you, or a clinician you choose to show it to, can actually read it. Treat an exported file like any other private document.</p>
+  </section>
+
+  <section>
+    <h2>Deleting your data</h2>
+    <p>Bloom includes an erase option that deletes your local database, your settings, and your encryption keys from the device. Deleting the app also removes everything Bloom stored.</p>
+    <p>Because your data only ever exists on your device, erasing it in the app or uninstalling Bloom is complete deletion. There is no copy elsewhere for us to delete, and no deletion request to send us.</p>
+  </section>
+
+  <section>
+    <h2>Your rights</h2>
+    <p>Privacy laws including the GDPR and the CCPA give you rights to access, correct, export and delete your personal data. In Bloom these are exercised directly: your data is already in your possession, editable in the app, exportable as a PDF, CSV or JSON file, and erasable on demand. We hold no copy, so there is no request for us to fulfil and no data of yours for us to disclose.</p>
+  </section>
+
+  <section>
+    <h2>Children</h2>
+    <p>Bloom is not directed to children under 13, and we do not knowingly collect information from them. Because Bloom collects nothing, a minor using the app keeps their records on their own device, the same as any other user.</p>
+  </section>
+
+  <section>
+    <h2>Changes to this policy</h2>
+    <p>If Bloom ever adds a feature that sends data off your device — optional cloud backup, for example — we will update this policy and ask for your consent in the app before that feature does anything with your data. Material changes will be announced in the app before they take effect, and the date at the top of this page will change.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Questions about this policy or about how Bloom handles your data: <a href="mailto:ebensakyi@gmail.com">ebensakyi@gmail.com</a>.</p>
+  </section>
+
+  <footer>
+    Bloom — Know your cycle. Live your best life.
+  </footer>
+</div>
+</body>
+</html>
